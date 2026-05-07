@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeilLend | Private Cross-Chain Lending</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">V</span>
+          <div>
+            <strong>VeilLend</strong>
+            <small>Institutional private credit</small>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="active" href="#market">Market</a>
+          <a href="#borrow">Borrow</a>
+          <a href="#custody">Custody</a>
+          <a href="#audit">Audit</a>
+        </nav>
+
+        <div class="network-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Solana Devnet</strong>
+            <small>Ika dWallet custody + Encrypt REPHE proof layer</small>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Private Cross-Chain Lending</p>
+            <h1>Credit markets for native collateral, private risk, and Solana settlement.</h1>
+            <p class="lede">Borrow against BTC without bridge wrappers. Lenders see verified risk bands while sensitive LTV and health inputs stay encrypted.</p>
+          </div>
+          <div class="top-actions">
+            <span class="environment-pill">Prototype</span>
+            <button id="refreshBtn" class="icon-button" title="Refresh market" aria-label="Refresh market">
+              <span>R</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="protocol-strip" aria-label="Protocol capabilities">
+          <div>
+            <span>Ika</span>
+            <strong>2PC-MPC dWallet custody</strong>
+            <small>Solana policy controls native BTC collateral.</small>
+          </div>
+          <div>
+            <span>Encrypt</span>
+            <strong>REPHE private risk compute</strong>
+            <small>LTV and health proofs without revealing inputs.</small>
+          </div>
+          <div>
+            <span>Solana</span>
+            <strong>Fast USDC settlement</strong>
+            <small>Loan state, funding, and repayment in one market.</small>
+          </div>
+        </section>
+
+        <section id="market" class="metrics-grid" aria-label="Market metrics">
+          <article>
+            <span>Total collateral</span>
+            <strong id="totalCollateral">$0</strong>
+            <small>Native assets under policy</small>
+          </article>
+          <article>
+            <span>Active credit</span>
+            <strong id="activeCredit">$0</strong>
+            <small>USDC principal funded</small>
+          </article>
+          <article>
+            <span>Bridge exposure</span>
+            <strong>0%</strong>
+            <small>No wrapped collateral</small>
+          </article>
+          <article>
+            <span>Private computations</span>
+            <strong id="privateComputes">0</strong>
+            <small>Encrypted risk outputs</small>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div id="borrow" class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Borrower</p>
+                <h2>Request private credit</h2>
+              </div>
+              <span class="pill secure">Encrypted LTV</span>
+            </div>
+
+            <form id="loanForm" class="loan-form">
+              <label>
+                Collateral vault
+                <select id="vaultId" name="vaultId"></select>
+              </label>
+              <label>
+                Principal USD
+                <input id="principalUsd" name="principalUsd" type="number" min="1000" step="500" value="25000" />
+              </label>
+              <label>
+                APR basis points
+                <input id="aprBps" name="aprBps" type="number" min="100" max="3000" step="25" value="875" />
+              </label>
+              <label>
+                Duration days
+                <input id="durationDays" name="durationDays" type="number" min="7" max="365" value="45" />
+              </label>
+              <button type="submit">Create loan request</button>
+            </form>
+
+            <div id="privacyProof" class="proof-box">
+              <span class="proof-icon">E</span>
+              <div>
+                <strong>Privacy layer ready</strong>
+                <span>Submit a loan to compute LTV and health over encrypted inputs.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="custody" class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Ika custody</p>
+                <h2>Cross-chain collateral vaults</h2>
+              </div>
+              <span class="pill custody">No bridge</span>
+            </div>
+            <div id="vaultList" class="vault-list"></div>
+          </div>
+        </section>
+
+        <section class="panel loans-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Market</p>
+              <h2>Loan book</h2>
+            </div>
+            <div class="segmented" role="tablist">
+              <button class="active" data-filter="all">All</button>
+              <button data-filter="seeking_lender">Open</button>
+              <button data-filter="active">Active</button>
+            </div>
+          </div>
+          <div id="loanList" class="loan-list"></div>
+        </section>
+
+        <section id="audit" class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Proofs</p>
+              <h2>Protocol audit trail</h2>
+            </div>
+          </div>
+          <div id="auditLog" class="audit-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

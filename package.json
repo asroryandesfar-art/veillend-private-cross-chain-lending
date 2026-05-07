@@ -1,0 +1,21 @@
+{
+  "name": "private-cross-chain-lending",
+  "version": "1.0.0",
+  "description": "Hackathon prototype for private cross-chain lending on Solana using simulated Ika dWallet custody and Encrypt FHE privacy.",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "keywords": [
+    "solana",
+    "ika",
+    "encrypt",
+    "fhe",
+    "dwallet",
+    "lending"
+  ],
+  "license": "MIT"
+}
